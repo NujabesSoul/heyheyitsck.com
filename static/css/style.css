@@ -19,12 +19,13 @@
   --burgundy:   #6B2C2C;
   --russet:     #CD5C5C;
   --auburn:     #BC544B;
+  --auburn-text:#DC8074;
   --forest:     #2F4538;
   --sage:       #4A5F4F;
   --moss:       #5C6F5C;
   --honey:      #C9A961;
   --brass:      #D4AF37;
-  --slate:      #708090;
+  --slate:      #93A1B0;
   --steel:      #536878;
 }
 
@@ -105,7 +106,7 @@ nav {
   color: var(--honey);
   letter-spacing: 0.05em;
 }
-.nav-logo span { color: var(--auburn); }
+.nav-logo span { color: var(--auburn-text); }
 
 .nav-links {
   display: flex;
@@ -131,14 +132,24 @@ nav {
   transition: width 0.3s;
 }
 .nav-links a:hover::after { width: 100%; }
-.nav-links a.active { color: var(--honey); }
-.nav-links a.active::after { width: 100%; }
+.nav-links a.active,
+.nav-links a[aria-current="page"] { color: var(--honey); }
+.nav-links a.active::after,
+.nav-links a[aria-current="page"]::after { width: 100%; }
 
 .hamburger {
   display: none;
   cursor: pointer;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
 }
 .hamburger span {
   display: block;
@@ -328,7 +339,7 @@ section {
   transition: all 0.3s;
 }
 .section-link:hover {
-  border-color: var(--auburn);
+  border-color: var(--auburn-text);
   background: rgba(188, 84, 75, 0.08);
   color: var(--brass);
 }
@@ -418,7 +429,7 @@ section {
   border-radius: 6px;
   transition: border-color 0.3s;
 }
-.project:hover { border-color: var(--auburn); }
+.project:hover { border-color: var(--auburn-text); }
 
 .project-status {
   width: 8px;
@@ -443,7 +454,7 @@ section {
 .project-type {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem;
-  color: var(--auburn);
+  color: var(--auburn-text);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 0.4rem;
@@ -521,7 +532,7 @@ section {
 .domain-type {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.68rem;
-  color: var(--auburn);
+  color: var(--auburn-text);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -547,7 +558,7 @@ section {
   transition: border-color 0.3s;
   position: relative;
 }
-.layer:hover { border-color: var(--auburn); }
+.layer:hover { border-color: var(--auburn-text); }
 
 /* Stack effect — each layer slightly indented */
 .layer:nth-child(1) { z-index: 3; border-radius: 6px 6px 0 0; }
@@ -636,7 +647,7 @@ section {
   transition: border-color 0.3s, transform 0.2s;
 }
 .connect-card:hover {
-  border-color: var(--auburn);
+  border-color: var(--auburn-text);
   transform: translateY(-2px);
 }
 
@@ -661,7 +672,7 @@ section {
 }
 
 .connect-card.featured {
-  border-color: var(--auburn);
+  border-color: var(--auburn-text);
   padding: 1.8rem 2rem;
 }
 .connect-card.featured h3 {
@@ -704,13 +715,17 @@ section {
   font-size: 1rem;
   color: var(--parchment);
   letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   padding: 0.6rem 1.5rem;
   border: 1px solid var(--mahogany);
   border-radius: 4px;
   transition: all 0.3s;
 }
 .contact-link:hover {
-  border-color: var(--auburn);
+  border-color: var(--auburn-text);
   color: var(--ivory);
   background: rgba(188, 84, 75, 0.08);
 }
@@ -937,7 +952,7 @@ footer {
   position: relative;
   transition: border-color 0.3s;
 }
-.role:hover { border-color: var(--auburn); }
+.role:hover { border-color: var(--auburn-text); }
 .role::before {
   content: '';
   position: absolute;
@@ -1013,7 +1028,7 @@ footer {
   padding: 1.4rem;
   transition: border-color 0.3s, transform 0.2s;
 }
-.card:hover { border-color: var(--auburn); transform: translateY(-2px); }
+.card:hover { border-color: var(--auburn-text); transform: translateY(-2px); }
 .card h4 {
   font-family: 'Crimson Pro', serif;
   color: var(--ivory);
@@ -1023,7 +1038,7 @@ footer {
 .card .card-type {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem;
-  color: var(--auburn);
+  color: var(--auburn-text);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 0.5rem;
@@ -1065,7 +1080,7 @@ footer {
   border: 1px solid transparent;
   transition: border-color 0.3s;
 }
-.skill-tag:hover { border-color: var(--auburn); }
+.skill-tag:hover { border-color: var(--auburn-text); }
 .skill-tag.in-progress { color: var(--honey); background: transparent; border: 1px solid var(--honey); }
 .skill-tag.upcoming { color: var(--slate); background: transparent; border: 1px dashed var(--mahogany); }
 
@@ -1113,7 +1128,7 @@ footer {
   margin-bottom: 1.5rem;
   transition: border-color 0.3s;
 }
-.channel-card:hover { border-color: var(--auburn); }
+.channel-card:hover { border-color: var(--auburn-text); }
 .channel-card h3 {
   font-family: 'Crimson Pro', serif;
   font-size: 1.4rem;
@@ -1169,7 +1184,7 @@ footer {
 }
 
 .post-tag {
-  color: var(--auburn);
+  color: var(--auburn-text);
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.04em;
@@ -1178,7 +1193,7 @@ footer {
   border-radius: 3px;
   transition: border-color 0.3s;
 }
-.post-tag:hover { border-color: var(--auburn); color: var(--honey); }
+.post-tag:hover { border-color: var(--auburn-text); color: var(--honey); }
 
 .post-body {
   max-width: 680px;
@@ -1257,13 +1272,15 @@ footer {
    ======================================== */
 
 .fade-in {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.7s, transform 0.7s;
+  opacity: 1;
+  transform: none;
 }
 .fade-in.visible {
-  opacity: 1;
-  transform: translateY(0);
+  animation: sectionReveal 0.7s ease both;
+}
+@keyframes sectionReveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 
@@ -1274,10 +1291,9 @@ footer {
 @media (max-width: 768px) {
   nav { padding: 0.6rem 1rem; }
 
-  .hamburger { display: flex; }
+  .js .hamburger { display: flex; }
 
   .nav-links {
-    display: none;
     position: absolute;
     top: 100%;
     left: 0;
@@ -1288,7 +1304,8 @@ footer {
     gap: 1.2rem;
     border-bottom: 1px solid var(--mahogany);
   }
-  .nav-links.open { display: flex; }
+  .js .nav-links { display: none; }
+  .js .nav-links.open { display: flex; }
 
   .hero-greeting { font-size: 2rem; }
   .hero h1 { font-size: 2.5rem; }
@@ -1479,12 +1496,13 @@ footer {
   color: var(--cream);
   font-family: inherit;
   font-size: 0.9rem;
-  caret-color: var(--auburn);
+  min-width: 0;
+  caret-color: var(--auburn-text);
 }
 /* Output lines come in three flavors: the echoed command,
    plain responses, and the occasional error or hint. */
 .cmd-echo { color: var(--slate); }
-.cmd-error { color: var(--russet); }
+.cmd-error { color: var(--auburn-text); }
 .cmd-hint { color: var(--honey); }
 
 @media (max-width: 600px) {
@@ -1492,4 +1510,92 @@ footer {
 }
 @media (max-width: 480px) {
   .memento-grid { gap: 1px; }
+}
+
+
+/* ========================================
+   ACCESSIBILITY & PROGRESSIVE ENHANCEMENT
+   Content stays visible without JavaScript.
+   Motion is an enhancement, never a prerequisite.
+   ======================================== */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.65rem 1rem;
+  background: var(--honey);
+  color: var(--deepest);
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: translateY(0); }
+#main-content:focus { outline: none; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--honey);
+  outline-offset: 4px;
+}
+
+.cmd-close {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 0.3rem 0.45rem;
+  background: transparent;
+  border: 1px solid var(--mahogany);
+  border-radius: 3px;
+  color: var(--slate);
+  font-family: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+.cmd-close:hover { color: var(--cream); border-color: var(--honey); }
+
+@media (max-width: 768px) {
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .fade-in,
+  .fade-in.visible,
+  .hero-greeting,
+  .hero h1,
+  .hero-photo,
+  .hero-subtitle,
+  .hero .divider,
+  .hero-tagline,
+  .hero-scroll {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }

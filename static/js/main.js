@@ -13,10 +13,17 @@
 /* Scroll-triggered fade-ins using IntersectionObserver.
    Elements with .fade-in get .visible when they enter the viewport. */
 (function () {
+  var elements = document.querySelectorAll('.fade-in');
+  if (!('IntersectionObserver' in window)) {
+    elements.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
       }
     });
   }, {
@@ -24,7 +31,7 @@
     rootMargin: '0px 0px -40px 0px'
   });
 
-  document.querySelectorAll('.fade-in').forEach(function (el) {
+  elements.forEach(function (el) {
     observer.observe(el);
   });
 })();
@@ -37,17 +44,34 @@
 
   if (!hamburger || !navLinks) return;
 
+  function setMenu(open, returnFocus) {
+    hamburger.classList.toggle('active', open);
+    navLinks.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+    hamburger.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    if (returnFocus) hamburger.focus();
+  }
+
   hamburger.addEventListener('click', function () {
-    hamburger.classList.toggle('active');
-    navLinks.classList.toggle('open');
+    setMenu(hamburger.getAttribute('aria-expanded') !== 'true', false);
   });
 
-  /* Tapping a nav link closes the menu */
+  /* Tapping a nav link closes the menu. */
   navLinks.querySelectorAll('a').forEach(function (link) {
-    link.addEventListener('click', function () {
-      navLinks.classList.remove('open');
-      hamburger.classList.remove('active');
-    });
+    link.addEventListener('click', function () { setMenu(false, false); });
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && hamburger.getAttribute('aria-expanded') === 'true') {
+      setMenu(false, true);
+    }
+  });
+
+  document.addEventListener('click', function (event) {
+    if (hamburger.getAttribute('aria-expanded') === 'true' &&
+        !navLinks.contains(event.target) && !hamburger.contains(event.target)) {
+      setMenu(false, false);
+    }
   });
 })();
 
@@ -132,20 +156,30 @@
   var counter = document.getElementById('memento-counter');
   if (!counter) return;
 
-  /* Some people would rather things hold still. Honor that — give
-     them the number without the relentless tick. */
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    counter.textContent = ((Date.now() - born) / msPerYear).toFixed(2);
-    return;
+  var motionPreference = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : { matches: false };
+  var counterTimer = null;
+
+  function tick() {
+    counter.textContent = ((Date.now() - born) / msPerYear).toFixed(motionPreference.matches ? 2 : 6);
   }
 
-  /* Otherwise let it run. The motion is the point: the clock
-     never actually stops, and that's the whole idea. */
-  function tick() {
-    counter.textContent = ((Date.now() - born) / msPerYear).toFixed(6);
-    requestAnimationFrame(tick);
+  function syncCounter() {
+    if (counterTimer) window.clearInterval(counterTimer);
+    counterTimer = null;
+    tick();
+
+    /* Six decimal places change roughly every 32 seconds. A quiet timer
+       preserves the idea without repainting on every animation frame. */
+    if (!motionPreference.matches && !document.hidden) {
+      counterTimer = window.setInterval(tick, 15000);
+    }
   }
-  requestAnimationFrame(tick);
+
+  document.addEventListener('visibilitychange', syncCounter);
+  if (motionPreference.addEventListener) motionPreference.addEventListener('change', syncCounter);
+  syncCounter();
 })();
 
 
@@ -158,10 +192,12 @@
   var input = document.getElementById('cmd-input');
   var output = document.getElementById('cmd-output');
   var registry = document.getElementById('cmd-pages');
-  if (!overlay || !input || !output || !registry) return;
+  var closeButton = document.getElementById('cmd-close');
+  if (!overlay || !input || !output || !registry || !closeButton) return;
 
   var pages = JSON.parse(registry.textContent || '[]');
   var lastFocus = null;
+  var previousBodyOverflow = '';
 
   /* Don't hijack the key when someone's actually typing somewhere. */
   function isTyping() {
@@ -176,9 +212,13 @@
 
   function open() {
     lastFocus = document.activeElement;
+    previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     overlay.hidden = false;
     /* let the browser paint hidden=false before we fade in */
-    requestAnimationFrame(function () { overlay.classList.add('open'); });
+    requestAnimationFrame(function () {
+      if (!overlay.hidden) overlay.classList.add('open');
+    });
     input.value = '';
     input.focus();
   }
@@ -186,6 +226,7 @@
   function close() {
     overlay.classList.remove('open');
     overlay.hidden = true;
+    document.body.style.overflow = previousBodyOverflow;
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
@@ -260,12 +301,23 @@
     if (e.key === 'Escape') {
       e.preventDefault();
       close();
-    } else if (e.key === 'Enter') {
+    } else if (e.key === 'Enter' && document.activeElement === input) {
       e.preventDefault();
       run(input.value);
       input.value = '';
+    } else if (e.key === 'Tab') {
+      /* The input and close button are the dialog's only controls. */
+      if (e.shiftKey && document.activeElement === input) {
+        e.preventDefault();
+        closeButton.focus();
+      } else if (!e.shiftKey && document.activeElement === closeButton) {
+        e.preventDefault();
+        input.focus();
+      }
     }
   });
+
+  closeButton.addEventListener('click', close);
 
   /* Clicking the dim backdrop (but not the box) dismisses it. */
   overlay.addEventListener('click', function (e) {

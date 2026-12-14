@@ -1,6 +1,8 @@
 <!-- Memento mori. Ninety years, give or take, one dot a week.
      The dots and the ticking counter are built in main.js from
      the birthdate in hugo.toml (params.born). Quiet on purpose. -->
+{{ $birthDate := time .Site.Params.born }}
+{{ $age := div (sub now.Unix $birthDate.Unix) 31556952 }}
 <section id="memento" class="memento fade-in" aria-label="Life in weeks">
   <h2 class="section-header">Memento Mori</h2>
   <p class="section-subtitle">Ninety years if I'm lucky. One dot for every week.</p>
@@ -14,6 +16,7 @@
        aria-label="A grid of weeks across a roughly ninety-year life. The filled dots are weeks already lived."></div>
 
   <p class="memento-age">
-    <span id="memento-counter" class="memento-counter">—</span> years in.
+    <span id="memento-counter" class="memento-counter">{{ $age }}</span> years in.
   </p>
+  <noscript><p class="memento-age">The live weekly grid needs JavaScript.</p></noscript>
 </section>

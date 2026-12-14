@@ -1,0 +1,14 @@
+<div class="reading-section">
+  <h3>Currently Reading</h3>
+  <div class="book-list">
+    {{ range .Site.Data.reading.currently_reading }}
+    <div class="book-item">{{ .title }}<br><span class="author">{{ .author }}</span></div>
+    {{ end }}
+  </div>
+  <h3 style="margin-top: 1.5rem;">Read This Year</h3>
+  <div class="book-list">
+    {{ range .Site.Data.reading.read_this_year }}
+    <div class="book-item">{{ .title }}<br><span class="author">{{ .author }}</span></div>
+    {{ end }}
+  </div>
+</div>

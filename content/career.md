@@ -5,11 +5,11 @@ description: "Erick Allas (CK). Career timeline from systems engineering to AI p
 ---
 
 <div class="career-header">
-  <img src="/images/headshot.jpg" alt="Erick Allas" class="career-photo">
+  <img src="/images/headshot.webp" alt="Erick Allas" class="career-photo" width="480" height="720" decoding="async">
   <div class="career-intro">
     <h2 class="career-name">Erick Allas</h2>
-    <div class="career-current">Customer Support Specialist at Cresta</div>
-    <div class="career-location">Remote from New Jersey</div>
+    <div class="career-current">{{< site-param "job_title" >}} at {{< site-param "company" >}}</div>
+    <div class="career-location">Remote from {{< site-param "location" >}}</div>
   </div>
 </div>
 
@@ -20,8 +20,8 @@ I didn't plan it that way. But ten years in, the pattern is clear enough that I'
 ---
 
 <div class="role">
-  <div class="role-title">Customer Support Specialist</div>
-  <div class="role-company">Cresta</div>
+  <div class="role-title">{{< site-param "job_title" >}}</div>
+  <div class="role-company">{{< site-param "company" >}}</div>
   <div class="role-date">May 2023 — Present</div>
   <p class="role-desc">Primary technical advocate for enterprise customers on an AI conversation intelligence platform. Last line of defense before engineering escalation. Diagnosing complex issues through Datadog log analysis, SIPREC traffic inspection, and cross-functional triage. The platform processes real-time voice data at scale, so when something breaks it's rarely simple; usually a chain of configuration, network, and integration issues that all need untangling at once. Training and onboarding all new support agents. Authoring documentation and capturing structured feedback to inform product development. Most days involve context-switching between deep technical investigation and clear communication with customers who need answers fast.</p>
 </div>

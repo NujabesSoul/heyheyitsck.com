@@ -3,10 +3,10 @@
   <div class="hero-content">
     <div class="hero-greeting">Hey! Hey!</div>
     <h1>It's CK.</h1>
-    <img src="/images/hero.jpg" alt="CK" class="hero-photo">
+    <img src="/images/hero.webp" alt="CK" class="hero-photo" width="480" height="720" fetchpriority="high" decoding="async">
     <div class="divider"></div>
-    <p class="hero-subtitle">AI Platform Specialist. Renaissance Craftsman.<br>Building intellectual sovereignty in the AI age.</p>
-    <p class="hero-tagline">New Jersey &middot; Renaissance Thinking for the AI Age</p>
+    <p class="hero-subtitle">{{ .Site.Params.role }}. Renaissance Craftsman.<br>Building intellectual sovereignty in the AI age.</p>
+    <p class="hero-tagline">{{ .Site.Params.location }} &middot; Renaissance Thinking for the AI Age</p>
   </div>
   <div class="hero-scroll">scroll</div>
 </header>

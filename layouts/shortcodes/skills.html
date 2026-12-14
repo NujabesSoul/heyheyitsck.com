@@ -1,0 +1,10 @@
+<div class="skills-ticker">
+  <h3>52 Skills — Progress Tracker</h3>
+  <div class="ticker-subtitle">The number is the goal. Not the timeline.</div>
+  <div class="skill-tags">
+    {{ range $index, $skill := .Site.Data.skills }}
+    {{ $statusClass := cond (eq $skill.status "explored") "" (printf " %s" $skill.status) }}
+    <span class="skill-tag{{ $statusClass }}">{{ add $index 1 }}. {{ $skill.name }}<span class="visually-hidden">, {{ replace $skill.status "-" " " }}</span></span>
+    {{ end }}
+  </div>
+</div>

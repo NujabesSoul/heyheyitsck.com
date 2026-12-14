@@ -1,15 +1,16 @@
 <!-- The first thing you see on every page. Keep it simple. -->
-<nav>
-  <a href="/" class="nav-logo"><span>It's</span> CK</a>
-  <div class="hamburger" id="hamburger">
+{{ $path := .RelPermalink }}
+<nav aria-label="Primary navigation">
+  <a href="/" class="nav-logo" aria-label="It's CK, home"><span>It's</span> CK</a>
+  <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation" aria-controls="nav-links" aria-expanded="false">
     <span></span><span></span><span></span>
-  </div>
+  </button>
   <ul class="nav-links" id="nav-links">
-    <li><a href="/about/">about</a></li>
-    <li><a href="/career/">career</a></li>
-    <li><a href="/renaissance/">renaissance</a></li>
-    <li><a href="/writing/">writing</a></li>
-    <li><a href="/connect/">connect</a></li>
-    <li><a href="/connessione/" title="connessione">※</a></li>
+    <li><a href="/about/"{{ if eq $path "/about/" }} aria-current="page"{{ end }}>about</a></li>
+    <li><a href="/career/"{{ if eq $path "/career/" }} aria-current="page"{{ end }}>career</a></li>
+    <li><a href="/renaissance/"{{ if eq $path "/renaissance/" }} aria-current="page"{{ end }}>renaissance</a></li>
+    <li><a href="/writing/"{{ if eq $path "/writing/" }} aria-current="page"{{ end }}>writing</a></li>
+    <li><a href="/connect/"{{ if eq $path "/connect/" }} aria-current="page"{{ end }}>connect</a></li>
+    <li><a href="/connessione/" title="Open the Connessione Engine" aria-label="Connessione Engine">※</a></li>
   </ul>
 </nav>

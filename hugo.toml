@@ -6,8 +6,19 @@ title = "It's CK — Renaissance Craftsman"
   description = "Renaissance thinking for the AI age."
   author = "CK"
   tagline = "Learning things, building things, and trying to stay human in an increasingly automated world."
-  # Memento mori. Drives the life-in-weeks grid and the age counter — change it here, nowhere else.
+  role = "AI Platform Specialist"
+  job_title = "Customer Support Specialist"
+  company = "Cresta"
+  location = "New Jersey"
+  social_image = "/images/social-preview.jpg"
+  # Memento mori. Drives the life-in-weeks grid and the age counter. Change it here, nowhere else.
   born = "1992-10-19"
+
+  [params.stats]
+    books = "350+"
+    domains = "50+"
+    skill_goal = "52"
+    devices = "8"
 
 [markup.goldmark.renderer]
   unsafe = true

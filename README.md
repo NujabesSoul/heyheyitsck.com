@@ -16,38 +16,26 @@ The `-D` flag includes draft posts. Open `http://localhost:1313`.
 hugo new writing/my-post-slug.md
 ```
 
-This uses the archetype at `archetypes/writing.md` to generate frontmatter. Posts are created as drafts by default — set `draft: false` when ready to publish.
+This uses the archetype at `archetypes/writing.md` to generate frontmatter. Posts are created as drafts by default. Set `draft: false` when ready to publish.
 
-## Where things live
+## Everyday edits
 
-```
-content/
-  _index.md              Landing page (frontmatter only — sections are in partials)
-  about.md               /about/ page
-  career.md              /career/ page
-  renaissance.md         /renaissance/ page — domains, 52 Skills tracker, reading lists
-  connect.md             /connect/ page
-  writing/
-    _index.md            Writing archive page
-    hello-world.md       Sample post (draft)
+Each repeated collection now has one source. Edit the data file, not the individual page templates.
 
-data/
-  projects.json          "Currently working on" section — edit this to update projects
+| What to change | Where to edit |
+| --- | --- |
+| Public role, company, location, and site-wide statistics | `hugo.toml` under `[params]` |
+| Current projects | `data/projects.json` |
+| Reading lists on About and Renaissance | `data/reading.yaml` |
+| Domain names, types, and descriptions | `data/domains.yaml` |
+| 52 Skills tracker | `data/skills.yaml` |
+| Email and external social links | `data/social.yaml` |
+| Commonplace quotes | `data/commonplace.json` |
+| Long-form About, Career, and Renaissance prose | The matching file in `content/` |
 
-layouts/
-  index.html             Landing page — assembles section partials
-  partials/              Each landing page section is its own partial
-  writing/               Blog-specific templates (list + single post)
-  _default/              Base templates (baseof, single, list)
+The homepage and inner pages read these same files during the Hugo build. No JavaScript or CMS is required to keep them in sync.
 
-static/
-  css/style.css          All styles in one file, organized by section
-  js/main.js             Scroll animations, hamburger menu, nav highlighting
-  images/                Photos go here
-  CNAME                  Custom domain config
-```
-
-## Update "Currently working on" projects
+### Projects
 
 Edit `data/projects.json`. Each project has:
 
@@ -62,42 +50,76 @@ Edit `data/projects.json`. Each project has:
 
 Status options: `active` (green dot, shown in main grid), `queued` (gold dot, compact "Up next" row), `waiting` (gray dot).
 
-## Update reading lists
+### Reading
 
-Reading lists live directly in two files:
+Add a title and author under `currently_reading` or `read_this_year` in `data/reading.yaml`:
 
-- `content/about.md` — in the "What I'm Reading" section
-- `content/renaissance.md` — in the "Reading" section at the bottom
-
-Edit the `<div class="book-item">` blocks. Both pages have their own copy, so update both if the lists should match.
-
-## Add real photos
-
-1. Drop the image into `static/images/` (e.g., `static/images/workspace.jpg`)
-2. Find the `photo-placeholder` div in the relevant file and replace it with an `<img>` tag:
-
-```html
-<!-- Before -->
-<div class="photo-placeholder">photo: studiolo workspace</div>
-
-<!-- After -->
-<img src="/images/workspace.jpg" alt="The Studiolo — four monitors, warm lighting">
+```yaml
+currently_reading:
+  - title: "Book Title"
+    author: "Author Name"
 ```
 
-Photo placeholders are in:
-- `layouts/partials/hero.html` — headshot (circular)
-- `layouts/partials/about-preview.html` — workspace photo
-- `content/about.md` — bookshelf/notebook photo
-- `content/renaissance.md` — two placeholders (3D printer, workspace)
+Both reading lists update everywhere from this one entry.
+
+### Skills
+
+Each skill in `data/skills.yaml` has a `name` and a `status`. Available statuses are `explored`, `in-progress`, and `upcoming`. The order in the file controls the numbering on the page.
+
+### Video and image shortcodes
+
+Routine embeds no longer need a block of raw HTML. In Markdown, use:
+
+```text
+{{< youtube id="VIDEO_ID" title="Accessible video title" >}}
+
+{{< image src="/images/photo.webp" alt="Describe the photo" width="1000" height="667" >}}
+```
+
+For a playlist, replace `id="VIDEO_ID"` with `playlist="PLAYLIST_ID"`.
+
+## Where things live
+
+```text
+content/
+  _index.md              Landing page (frontmatter only, sections are in partials)
+  about.md               /about/ prose and shortcodes
+  career.md              /career/ page
+  renaissance.md         /renaissance/ prose and shared collections
+  connect.md             /connect/ page
+  writing/               Essays and notes
+
+data/
+  projects.json          Current projects
+  reading.yaml           Shared reading lists
+  domains.yaml           Renaissance domain catalog
+  skills.yaml            52 Skills tracker
+  social.yaml            Contact and social links
+  commonplace.json       Commonplace quotes
+
+layouts/
+  index.html             Landing page assembly
+  partials/              Shared page sections and collections
+  shortcodes/            Markdown-friendly images, video, and data blocks
+  writing/               Blog list and single-post templates
+  _default/              Base, single, and list templates
+
+static/
+  css/style.css          Site styles
+  js/main.js             Navigation, reveals, and optional interactions
+  images/                Web-ready photos and social sharing assets
+  connessione/           Separately built Connessione application
+  CNAME                  Custom domain config
+```
+
+## Replace photos
+
+Export a web-ready WebP image and replace the matching file in `static/images/`. Keeping the same filename means no template edits are needed. The current photo sizes are documented by their `width` and `height` attributes where they are used.
+
+`social-preview.jpg` is the default Open Graph and Twitter sharing image. A writing post can override it with an `image:` path in its frontmatter.
 
 ## Deploy
 
-Push to `main`. GitHub Actions builds and deploys automatically.
+Merge reviewed changes into `main`. GitHub Actions builds and deploys automatically.
 
-```bash
-git add -A
-git commit -m "your message"
-git push
-```
-
-The workflow is in `.github/workflows/hugo.yml`. It runs `hugo --minify` and deploys to GitHub Pages.
+The workflow is in `.github/workflows/hugo.yml`. It runs Hugo Extended 0.145.0 with `hugo --minify` and deploys to GitHub Pages.

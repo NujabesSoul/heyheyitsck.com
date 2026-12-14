@@ -14,15 +14,16 @@
 
 <div class="cmd-overlay" id="cmd-overlay" role="dialog" aria-modal="true"
      aria-label="Command palette" hidden
-     data-whoami="CK (Erick Allas) — Renaissance Craftsman. AI Platform Specialist @ Cresta, Edison NJ. 350+ books across 50+ domains, building intellectual sovereignty in the AI age. Type 'help'.">
+     data-whoami="{{ printf "CK (Erick Allas) — Renaissance Craftsman. %s @ %s, %s. %s books across %s domains, building intellectual sovereignty in the AI age. Type 'help'." .Site.Params.role .Site.Params.company .Site.Params.location .Site.Params.stats.books .Site.Params.stats.domains }}">
   <div class="cmd-box" role="document">
     <div class="cmd-output" id="cmd-output" aria-live="polite"></div>
-    <label class="cmd-line" for="cmd-input">
-      <span class="cmd-prompt">ck@heyheyitsck<span class="cmd-cwd">:~$</span></span>
+    <div class="cmd-line">
+      <span class="cmd-prompt" aria-hidden="true">ck@heyheyitsck<span class="cmd-cwd">:~$</span></span>
       <input class="cmd-input" id="cmd-input" type="text"
              autocomplete="off" autocapitalize="off" autocorrect="off"
              spellcheck="false" aria-label="Type a command, then Enter">
-    </label>
+      <button id="cmd-close" class="cmd-close" type="button" aria-label="Close command palette">esc</button>
+    </div>
   </div>
 </div>
 

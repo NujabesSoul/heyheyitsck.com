@@ -1,0 +1,9 @@
+<div class="card-grid">
+  {{ range .Site.Data.domains }}
+  <div class="card">
+    <h4>{{ .name }}</h4>
+    <div class="card-type">{{ .type }}</div>
+    <p>{{ .description }}</p>
+  </div>
+  {{ end }}
+</div>

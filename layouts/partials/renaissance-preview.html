@@ -9,38 +9,12 @@
   </div>
 
   <div class="domain-list fade-in">
+    {{ range .Site.Data.domains }}
     <div class="domain">
-      <div class="domain-name">AI &amp; Knowledge Systems</div>
-      <div class="domain-type">Core Domain</div>
+      <div class="domain-name">{{ .name }}</div>
+      <div class="domain-type">{{ .type }}</div>
     </div>
-    <div class="domain">
-      <div class="domain-name">Self-Hosted Infrastructure</div>
-      <div class="domain-type">Core Domain</div>
-    </div>
-    <div class="domain">
-      <div class="domain-name">Photography &amp; Videography</div>
-      <div class="domain-type">Core Domain</div>
-    </div>
-    <div class="domain">
-      <div class="domain-name">Making &amp; Fabrication</div>
-      <div class="domain-type">Core Domain</div>
-    </div>
-    <div class="domain">
-      <div class="domain-name">Classical Drawing</div>
-      <div class="domain-type">Active Study</div>
-    </div>
-    <div class="domain">
-      <div class="domain-name">Philosophy &amp; Literature</div>
-      <div class="domain-type">Ongoing</div>
-    </div>
-    <div class="domain">
-      <div class="domain-name">Gaming &amp; Challenge Runs</div>
-      <div class="domain-type">Creative Outlet</div>
-    </div>
-    <div class="domain">
-      <div class="domain-name">Faith &amp; Theology</div>
-      <div class="domain-type">Foundation</div>
-    </div>
+    {{ end }}
   </div>
 
   <a href="/renaissance/" class="section-link fade-in">Explore the full catalog &rarr;</a>

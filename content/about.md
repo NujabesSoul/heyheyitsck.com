@@ -12,9 +12,9 @@ I call this the **Renaissance Craftsman** approach. Not because I'm trying to be
 
 I'm not a productivity influencer. I'm not optimizing my morning routine. I'm a first-generation Filipino-American who got obsessed with too many things, spent years thinking that was a problem, and eventually realized it was the whole point.
 
-I document this journey across my YouTube channel, a growing collection of **350+ books across 50+ domains** (collected, not all read), and a personal knowledge system called the Scriptorium. If any of that sounds interesting, you're in the right place.
+I document this journey across my YouTube channel, a growing collection of **{{< stat "books" >}} books across {{< stat "domains" >}} domains** (collected, not all read), and a personal knowledge system called the Scriptorium. If any of that sounds interesting, you're in the right place.
 
-<img src="/images/about.jpg" alt="CK in a library" class="about-page-photo">
+{{< image src="/images/about.webp" alt="CK in a library" class="about-page-photo" width="1000" height="562" >}}
 
 <div class="epigraph">
   <p>"Craftsmanship names an enduring, basic human impulse, the desire to do a job well for its own sake."</p>
@@ -55,9 +55,7 @@ An Obsidian vault with a nine-space architecture and 500+ notes. The permanent r
 
 ## Latest Video
 
-<div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/3xjxMGs5dM4" title="Latest video from It's CK" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
+{{< youtube id="3xjxMGs5dM4" title="Latest video from It's CK" >}}
 
 In my most recent video, I work to help people get over setting goals that fail and instead work on finding systems to achieve and accomplish on THEIR terms.
 
@@ -65,25 +63,6 @@ In my most recent video, I work to help people get over setting goals that fail 
 
 ## What I'm Reading
 
-<div class="reading-section">
-  <h3>Currently Reading</h3>
-  <div class="book-list">
-    <div class="book-item">The Poetics of Space<br><span class="author">Gaston Bachelard</span></div>
-    <div class="book-item">Babel<br><span class="author">R.F. Kuang</span></div>
-    <div class="book-item">How to Hide an Empire<br><span class="author">Daniel Immerwahr</span></div>
-    <div class="book-item">Just for Fun<br><span class="author">Linus Torvalds and David Diamond</span></div>
-  </div>
-  <h3 style="margin-top: 1.5rem;">Read This Year</h3>
-  <div class="book-list">
-    <div class="book-item">The Craftsman<br><span class="author">Richard Sennett</span></div>
-    <div class="book-item">Range<br><span class="author">David Epstein</span></div>
-    <div class="book-item">Piranesi<br><span class="author">Susanna Clarke</span></div>
-  </div>
-</div>
+{{< reading-list >}}
 
-<div class="stats-row" style="margin-top: 2.5rem;">
-  <div class="stat"><div class="stat-number">350+</div><div class="stat-label">Books Collected</div></div>
-  <div class="stat"><div class="stat-number">50+</div><div class="stat-label">Domains Explored</div></div>
-  <div class="stat"><div class="stat-number">52</div><div class="stat-label">Skills (In Progress)</div></div>
-  <div class="stat"><div class="stat-number">8</div><div class="stat-label">Devices in the Lab</div></div>
-</div>
+{{< site-stats >}}
