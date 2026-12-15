@@ -324,3 +324,86 @@
     if (e.target === overlay) close();
   });
 })();
+
+
+/* Layered desk parallax. One bounded progress value per scene, updated
+   only when scroll, resize, or pointer input arrives. Nothing runs on
+   small screens or when the visitor asks for reduced motion. */
+(function () {
+  var roots = Array.prototype.slice.call(document.querySelectorAll('[data-parallax-root]'));
+  if (!roots.length || !window.matchMedia) return;
+
+  var motion = window.matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)');
+  var finePointer = window.matchMedia('(pointer: fine)');
+  var pointers = new WeakMap();
+  var frame = null;
+
+  function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+  }
+
+  function reset() {
+    roots.forEach(function (root) {
+      root.classList.remove('parallax-ready');
+      root.querySelectorAll('[data-depth]').forEach(function (layer) {
+        layer.style.setProperty('--parallax-x', '0px');
+        layer.style.setProperty('--parallax-y', '0px');
+      });
+    });
+  }
+
+  function update() {
+    frame = null;
+    if (!motion.matches) {
+      reset();
+      return;
+    }
+
+    roots.forEach(function (root) {
+      var rect = root.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+
+      root.classList.add('parallax-ready');
+      var progress = clamp(
+        (window.innerHeight / 2 - (rect.top + rect.height / 2)) / Math.max(rect.height, window.innerHeight),
+        -1,
+        1
+      );
+      var pointer = pointers.get(root) || { x: 0, y: 0 };
+
+      root.querySelectorAll('[data-depth]').forEach(function (layer) {
+        var depth = parseFloat(layer.getAttribute('data-depth')) || 0;
+        var x = pointer.x * depth * 24;
+        var y = progress * depth * 140 + pointer.y * depth * 16;
+        layer.style.setProperty('--parallax-x', x.toFixed(2) + 'px');
+        layer.style.setProperty('--parallax-y', y.toFixed(2) + 'px');
+      });
+    });
+  }
+
+  function schedule() {
+    if (frame === null) frame = window.requestAnimationFrame(update);
+  }
+
+  roots.forEach(function (root) {
+    root.addEventListener('pointermove', function (event) {
+      if (!motion.matches || !finePointer.matches) return;
+      var rect = root.getBoundingClientRect();
+      pointers.set(root, {
+        x: clamp((event.clientX - rect.left) / rect.width * 2 - 1, -1, 1),
+        y: clamp((event.clientY - rect.top) / rect.height * 2 - 1, -1, 1)
+      });
+      schedule();
+    });
+    root.addEventListener('pointerleave', function () {
+      pointers.set(root, { x: 0, y: 0 });
+      schedule();
+    });
+  });
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  if (motion.addEventListener) motion.addEventListener('change', schedule);
+  if (finePointer.addEventListener) finePointer.addEventListener('change', schedule);
+  schedule();
+})();

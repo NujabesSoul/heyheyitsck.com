@@ -25,7 +25,8 @@ Each repeated collection now has one source. Edit the data file, not the individ
 | What to change | Where to edit |
 | --- | --- |
 | Public role, company, location, and site-wide statistics | `hugo.toml` under `[params]` |
-| Current projects | `data/projects.json` |
+| Current projects and homepage placement | `data/projects.json` |
+| Descriptions and links for It's CK and Vellumere | `data/houses.yaml` |
 | Reading lists on About and Renaissance | `data/reading.yaml` |
 | Domain names, types, and descriptions | `data/domains.yaml` |
 | 52 Skills tracker | `data/skills.yaml` |
@@ -44,11 +45,22 @@ Edit `data/projects.json`. Each project has:
   "name": "Project Name",
   "type": "Category",
   "status": "active",
-  "description": "One or two sentences."
+  "status_note": "Active. Optional public status or next event",
+  "home": "featured",
+  "artifact": "52",
+  "description": "One or two sentences.",
+  "url": "/optional/local/link/",
+  "link_label": "Open the project"
 }
 ```
 
-Status options: `active` (green dot, shown in main grid), `queued` (gold dot, compact "Up next" row), `waiting` (gray dot).
+`status` records the real project state: `active`, `queued`, or `waiting`. `home` controls its homepage treatment: `featured`, `compact`, or `queue`. The compact and queued projects live inside the expandable bench. `artifact` is the optional typographic mark beside a featured project. Use the optional `status_note` for a public detail such as the next show date; leaving it out removes that line.
+
+Use `url` for a local or external project link. To reuse a link from `data/social.yaml`, replace `url` with `"social_link": "youtube"` or another key from that file.
+
+### The two houses
+
+Edit `data/houses.yaml` to change the It's CK and Vellumere descriptions, destinations, or link labels. The YouTube entry uses `social_link` so it stays in sync with the rest of the site.
 
 ### Reading
 
@@ -90,7 +102,8 @@ content/
   writing/               Essays and notes
 
 data/
-  projects.json          Current projects
+  projects.json          Current projects and homepage placement
+  houses.yaml            The two public houses
   reading.yaml           Shared reading lists
   domains.yaml           Renaissance domain catalog
   skills.yaml            52 Skills tracker
@@ -117,6 +130,12 @@ static/
 Export a web-ready WebP image and replace the matching file in `static/images/`. Keeping the same filename means no template edits are needed. The current photo sizes are documented by their `width` and `height` attributes where they are used.
 
 `social-preview.jpg` is the default Open Graph and Twitter sharing image. A writing post can override it with an `image:` path in its frontmatter.
+
+## Homepage depth and motion
+
+The layered hero is assembled in `layouts/partials/hero.html`. Each `data-depth` value controls how far that layer moves. Positive and negative values create different depths. Keep the values small; the current range is `-0.34` to `0.4`.
+
+Parallax runs only on screens wider than 900px when reduced motion is off. Mobile visitors and anyone requesting reduced motion get the composed static version. All text, images, and links remain usable without JavaScript.
 
 ## Deploy
 

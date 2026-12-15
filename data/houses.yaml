@@ -1,0 +1,11 @@
+- name: "It's CK"
+  channel: "YouTube / skills, tech, and philosophical thoughts"
+  description: "The 52 Skills project lives here, along with the machines, mistakes, and work in progress. This is where I show what I'm learning while I'm still learning it."
+  social_link: "youtube"
+  link_label: "Watch on YouTube"
+
+- name: "Vellumere"
+  channel: "The web / instruments for thinking"
+  description: "Nine instruments for minds with too many interests to fit one box. Pick one up, use it, put it down. No system to adopt. No workflow to maintain."
+  url: "https://vellumere.io"
+  link_label: "Enter Vellumere"

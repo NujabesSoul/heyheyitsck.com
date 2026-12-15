@@ -1,39 +1,67 @@
-<!-- What's on the workbench right now. Driven by data/projects.json
-     so CK can update this without touching templates. -->
-<section id="currently">
-  <h2 class="section-header fade-in">Currently</h2>
-  <p class="section-subtitle fade-in">What I'm building, learning, or making right now.</p>
+<!-- The work comes before the biography. data/projects.json controls
+     which projects are featured, compact, or waiting in the queue. -->
+<section id="currently" class="workbench">
+  <div class="workbench-heading fade-in">
+    <div>
+      <h2 class="section-header">The Workbench</h2>
+      <p class="section-subtitle">Things being made, tested, filmed, and figured out.</p>
+    </div>
+    <span class="workbench-note" aria-hidden="true">Evidence over intention</span>
+  </div>
   <div class="section-divider fade-in"></div>
 
-  <!-- Active projects get the full treatment: 2-column grid -->
-  {{ $active := where .Site.Data.projects "status" "active" }}
-  {{ if $active }}
-  <div class="project-grid fade-in">
-    {{ range $active }}
-    <div class="project">
-      <div class="project-status status-{{ .status }}"></div>
-      <div class="project-info">
-        <div class="project-name">{{ .name }}</div>
-        <div class="project-type">{{ .type }}</div>
-        <div class="project-desc">{{ .description }}</div>
+  {{ $featured := where .Site.Data.projects "home" "featured" }}
+  <div class="artifact-grid">
+    {{ range $index, $project := $featured }}
+    {{ $url := $project.url }}
+    {{ with $project.social_link }}{{ $url = index $.Site.Data.social . }}{{ end }}
+    <article class="artifact{{ if eq $index 0 }} artifact-lead{{ end }} fade-in">
+      <div class="artifact-mark" aria-hidden="true">{{ $project.artifact }}</div>
+      <div class="artifact-copy">
+        <div class="project-type">{{ $project.type }}</div>
+        <h3>{{ $project.name }}</h3>
+        <p>{{ $project.description }}</p>
+        {{ with $project.status_note }}
+        <p class="artifact-status">{{ . }}</p>
+        {{ end }}
+        {{ with $url }}
+        <a class="artifact-link" href="{{ . }}"{{ if $project.social_link }} target="_blank" rel="noopener noreferrer"{{ end }}>
+          {{ $project.link_label }} <span aria-hidden="true">&rarr;</span>
+        </a>
+        {{ end }}
       </div>
-    </div>
+    </article>
     {{ end }}
   </div>
-  {{ end }}
 
-  <!-- Queued and waiting projects: compact, less visual weight -->
-  {{ $queued := where .Site.Data.projects "status" "ne" "active" }}
-  {{ if $queued }}
-  <div class="project-queue fade-in">
-    <div class="queue-label">Up next</div>
-    {{ range $queued }}
-    <div class="project-compact">
-      <div class="project-status status-{{ .status }}"></div>
-      <div class="project-name">{{ .name }}</div>
-      <div class="project-type">{{ .type }}</div>
+  {{ $compact := where .Site.Data.projects "home" "compact" }}
+  {{ $queued := where .Site.Data.projects "home" "queue" }}
+  {{ if or $compact $queued }}
+  <details class="bench-details fade-in">
+    <summary>
+      <span>Open the rest of the bench</span>
+      <span class="bench-count">{{ len $compact }} active &middot; {{ len $queued }} queued</span>
+    </summary>
+    <div class="bench-list">
+      {{ range $compact }}
+      <div class="bench-entry">
+        <div>
+          <h3>{{ .name }}</h3>
+          <p>{{ .description }}</p>
+        </div>
+        <span class="bench-status status-text-{{ .status }}">{{ .status }}</span>
+      </div>
+      {{ end }}
+      {{ range $queued }}
+      <div class="bench-entry">
+        <div>
+          <h3>{{ .name }}</h3>
+          <p>{{ .description }}</p>
+        </div>
+        <span class="bench-status status-text-{{ .status }}">{{ .status }}</span>
+      </div>
+      {{ end }}
     </div>
-    {{ end }}
-  </div>
+  </details>
   {{ end }}
 </section>

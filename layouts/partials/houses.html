@@ -1,0 +1,19 @@
+<!-- Two public houses with different jobs. Edit data/houses.yaml. -->
+<section id="houses" class="houses">
+  <h2 class="section-header fade-in">The Two Houses</h2>
+  <p class="section-subtitle fade-in">Same person. Different rooms.</p>
+  <div class="section-divider fade-in"></div>
+
+  <div class="houses-grid">
+    {{ range .Site.Data.houses }}
+    {{ $url := .url }}
+    {{ with .social_link }}{{ $url = index $.Site.Data.social . }}{{ end }}
+    <article class="house fade-in">
+      <div class="house-channel">{{ .channel }}</div>
+      <h3>{{ .name }}</h3>
+      <p>{{ .description }}</p>
+      <a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ .link_label }} <span aria-hidden="true">&rarr;</span></a>
+    </article>
+    {{ end }}
+  </div>
+</section>

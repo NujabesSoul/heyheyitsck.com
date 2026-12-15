@@ -1,12 +1,31 @@
-<!-- The greeting is the first thing anyone sees. Keep it warm. -->
-<header class="hero">
+<!-- A working desk rather than a conventional landing-page hero.
+     The layers move only on larger screens with motion enabled. -->
+<header class="hero" data-parallax-root>
+  <div class="hero-monogram parallax-layer" data-depth="-0.18" aria-hidden="true">CK</div>
   <div class="hero-content">
-    <div class="hero-greeting">Hey! Hey!</div>
-    <h1>It's CK.</h1>
-    <img src="/images/hero.webp" alt="CK" class="hero-photo" width="480" height="720" fetchpriority="high" decoding="async">
-    <div class="divider"></div>
-    <p class="hero-subtitle">{{ .Site.Params.role }}. Renaissance Craftsman.<br>Building intellectual sovereignty in the AI age.</p>
-    <p class="hero-tagline">{{ .Site.Params.location }} &middot; Renaissance Thinking for the AI Age</p>
+    <div class="hero-copy">
+      <div class="hero-greeting">Hey! Hey!</div>
+      <h1>It's CK.</h1>
+      <div class="divider"></div>
+      <p class="hero-subtitle">{{ .Site.Params.role }}. Renaissance Craftsman.<br>Building intellectual sovereignty in the AI age.</p>
+      <p class="hero-tagline">{{ .Site.Params.location }} &middot; Renaissance Thinking for the AI Age</p>
+      <a class="hero-work-link" href="#currently">See what I'm making <span aria-hidden="true">&darr;</span></a>
+    </div>
+
+    <div class="hero-desk" aria-label="A portrait of CK with notes from his working desk">
+      <div class="hero-folio" aria-hidden="true">Fig. 01 / CK, New Jersey</div>
+      <div class="hero-portrait parallax-layer" data-depth="0.22">
+        <img src="/images/hero.webp" alt="CK in a burgundy shirt and black cap" class="hero-photo" width="480" height="720" fetchpriority="high" decoding="async">
+      </div>
+      <aside class="hero-margin-note parallax-layer" data-depth="-0.34">
+        <span>A working note</span>
+        <p>Attempt to find the darkness and make it beautiful.</p>
+      </aside>
+      <div class="hero-catalog-slip parallax-layer" data-depth="0.4" aria-hidden="true">
+        <span>{{ .Site.Params.stats.books }} books</span>
+        <span>{{ .Site.Params.stats.domains }} domains</span>
+      </div>
+    </div>
   </div>
-  <div class="hero-scroll">scroll</div>
+  <a class="hero-scroll" href="#currently">scroll to the workbench</a>
 </header>
