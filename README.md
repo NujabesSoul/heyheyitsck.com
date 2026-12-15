@@ -26,7 +26,11 @@ Each repeated collection now has one source. Edit the data file, not the individ
 | --- | --- |
 | Public role, company, location, and site-wide statistics | `hugo.toml` under `[params]` |
 | Current projects and homepage placement | `data/projects.json` |
+| Career roles, education, and career skill categories | `data/career.yaml` |
 | Descriptions and links for It's CK and Vellumere | `data/houses.yaml` |
+| Homepage Scriptorium layers | `data/scriptorium.yaml` |
+| Shared epigraphs | `data/epigraphs.yaml` |
+| Contact card labels and descriptions | `data/connect.yaml` |
 | Reading lists on About and Renaissance | `data/reading.yaml` |
 | Domain names, types, and descriptions | `data/domains.yaml` |
 | 52 Skills tracker | `data/skills.yaml` |
@@ -58,9 +62,23 @@ Edit `data/projects.json`. Each project has:
 
 Use `url` for a local or external project link. To reuse a link from `data/social.yaml`, replace `url` with `"social_link": "youtube"` or another key from that file.
 
+### Career
+
+Edit `data/career.yaml` to change roles, dates, descriptions, education, or the career skill categories. The role marked `current: true` gets its title and company from `hugo.toml`, so the career header and current role stay in sync. The introductory career prose remains in `content/career.md`.
+
 ### The two houses
 
 Edit `data/houses.yaml` to change the It's CK and Vellumere descriptions, destinations, or link labels. The YouTube entry uses `social_link` so it stays in sync with the rest of the site.
+
+### Shared page content
+
+The homepage Scriptorium summaries live in `data/scriptorium.yaml`. Contact card wording lives in `data/connect.yaml`, while the actual destinations remain in `data/social.yaml`.
+
+Shared quotations live in `data/epigraphs.yaml`. Homepage partials reference their keys directly. In Markdown, use:
+
+```text
+{{< epigraph key="craftsmanship" >}}
+```
 
 ### Reading
 
@@ -103,7 +121,11 @@ content/
 
 data/
   projects.json          Current projects and homepage placement
+  career.yaml            Career roles, education, and skill categories
   houses.yaml            The two public houses
+  scriptorium.yaml       Homepage Scriptorium summaries
+  epigraphs.yaml         Shared quotations
+  connect.yaml           Contact card wording
   reading.yaml           Shared reading lists
   domains.yaml           Renaissance domain catalog
   skills.yaml            52 Skills tracker

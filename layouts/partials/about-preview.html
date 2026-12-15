@@ -18,8 +18,5 @@
     {{ partial "stats-items.html" . }}
   </div>
 
-  <div class="epigraph fade-in">
-    <p>"Craftsmanship names an enduring, basic human impulse, the desire to do a job well for its own sake."</p>
-    <cite>Richard Sennett, The Craftsman</cite>
-  </div>
+  {{ partial "epigraph.html" (dict "Site" .Site "key" "craftsmanship" "class" "fade-in") }}
 </section>

@@ -1,0 +1,6 @@
+{{ $epigraph := index .Site.Data.epigraphs .key }}
+{{ if not $epigraph }}{{ errorf "Unknown epigraph key %q" .key }}{{ end }}
+<div class="epigraph{{ with .class }} {{ . }}{{ end }}">
+  <p>{{ $epigraph.quote }}</p>
+  <cite>{{ $epigraph.cite }}</cite>
+</div>

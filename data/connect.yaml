@@ -1,0 +1,18 @@
+featured:
+  label: "Email"
+  description: "The reliable way that I actually check. If you want a real reply and not a like or a follow, this is the move."
+  hint: "Your mail client will draft a proper letter. Wax seal optional."
+
+cards:
+  - label: "LinkedIn"
+    social_key: "linkedin"
+    description: "Where the professional info lives. Less active there than email."
+  - label: "YouTube"
+    social_key: "youtube"
+    description: "Where I show my work and attempt to help others. Philosophy, skills, and systems."
+  - label: "Instagram"
+    social_key: "instagram"
+    description: "Occasional life updates. Mostly quiet due to working on stepping back from social media."
+  - label: "GitHub"
+    social_key: "github"
+    description: "Where the code lives. Including this site. Feel free to poke around. It's all built in public."

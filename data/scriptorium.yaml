@@ -1,0 +1,11 @@
+- number: "I"
+  name: "Scholar's Manuscript"
+  description: "Analog notebooks. Kokuyo Systemic cover with three Midori MD inserts. The hand thinks differently than the keyboard."
+
+- number: "II"
+  name: "Scholar's Brain"
+  description: "AI collaboration as cognitive extension. Claude for deep synthesis. Gemini for real-time research. Neither one the author."
+
+- number: "III"
+  name: "Scholar's Web"
+  description: "An Obsidian vault. The permanent record of everything that survives the other two layers. Local-first, markdown-based."

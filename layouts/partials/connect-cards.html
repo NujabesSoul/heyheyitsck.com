@@ -1,28 +1,19 @@
 {{ $social := .Site.Data.social }}
+{{ $connect := .Site.Data.connect }}
 {{ $mailto := printf "mailto:%s?subject=%s&body=%s" $social.email ($social.email_subject | urlquery) ($social.email_body | urlquery) }}
 <div class="connect-featured">
   <div class="connect-card featured">
-    <h3><a href="{{ $mailto | safeURL }}">Email</a></h3>
-    <p>The reliable way that I actually check. If you want a real reply and not a like or a follow, this is the move.</p>
-    <span class="featured-hint">Your mail client will draft a proper letter. Wax seal optional.</span>
+    <h3><a href="{{ $mailto | safeURL }}">{{ $connect.featured.label }}</a></h3>
+    <p>{{ $connect.featured.description }}</p>
+    <span class="featured-hint">{{ $connect.featured.hint }}</span>
   </div>
 </div>
 
 <div class="connect-grid">
+  {{ range $connect.cards }}
   <div class="connect-card">
-    <h3><a href="{{ $social.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></h3>
-    <p>Where the professional info lives. Less active there than email.</p>
+    <h3><a href="{{ index $social .social_key }}" target="_blank" rel="noopener noreferrer">{{ .label }}</a></h3>
+    <p>{{ .description }}</p>
   </div>
-  <div class="connect-card">
-    <h3><a href="{{ $social.youtube }}" target="_blank" rel="noopener noreferrer">YouTube</a></h3>
-    <p>Where I show my work and attempt to help others. Philosophy, skills, and systems.</p>
-  </div>
-  <div class="connect-card">
-    <h3><a href="{{ $social.instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a></h3>
-    <p>Occasional life updates. Mostly quiet due to working on stepping back from social media.</p>
-  </div>
-  <div class="connect-card">
-    <h3><a href="{{ $social.github }}" target="_blank" rel="noopener noreferrer">GitHub</a></h3>
-    <p>Where the code lives. Including this site. Feel free to poke around. It's all built in public.</p>
-  </div>
+  {{ end }}
 </div>

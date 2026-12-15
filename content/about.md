@@ -16,10 +16,7 @@ I document this journey across my YouTube channel, a growing collection of **{{<
 
 {{< image src="/images/about.webp" alt="CK in a library" class="about-page-photo" width="1000" height="562" >}}
 
-<div class="epigraph">
-  <p>"Craftsmanship names an enduring, basic human impulse, the desire to do a job well for its own sake."</p>
-  <cite>Richard Sennett, The Craftsman</cite>
-</div>
+{{< epigraph key="craftsmanship" >}}
 
 ---
 

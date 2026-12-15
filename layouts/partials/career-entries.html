@@ -1,0 +1,15 @@
+{{ $site := .Site }}
+{{ range .entries }}
+{{ $title := .title }}
+{{ $company := .company }}
+{{ if .current }}
+{{ $title = $site.Params.job_title }}
+{{ $company = $site.Params.company }}
+{{ end }}
+<div class="role">
+  <div class="role-title">{{ $title }}</div>
+  <div class="role-company">{{ $company }}</div>
+  <div class="role-date">{{ .date }}</div>
+  {{ with .description }}<p class="role-desc">{{ . }}</p>{{ end }}
+</div>
+{{ end }}

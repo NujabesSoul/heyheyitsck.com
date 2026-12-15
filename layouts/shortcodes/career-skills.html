@@ -1,0 +1,8 @@
+<div class="skills-grid">
+  {{ range .Site.Data.career.skills }}
+  <div class="skill-category">
+    <h4>{{ .category }}</h4>
+    <p>{{ .items }}</p>
+  </div>
+  {{ end }}
+</div>
